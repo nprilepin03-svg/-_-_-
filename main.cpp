@@ -1,14 +1,17 @@
 #include <iostream>
-#include <iomanip> 
-#include <limits>  
+#include <iomanip>
+#include <limits>
+#include <windows.h>
+
 using namespace std;
 
 int main() {
-    setlocale(LC_ALL, "Russian");
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
 
-    double B_pzh; // Ширина порционной жатки, м
-    double v_pzh; // Скорость движения, м/с
-    double Y;     // Урожайность, кг/га
+    double B_pzh;   // Ширина порционной жатки, м
+    double v_pzh;   // Скорость движения, м/с
+    double Y;       // Урожайность, кг/га
     double q_t_pzh; // Результат: количество массы, кг/с
 
     cout << "Расчет загрузки ленты (q_т.пж)" << endl;
@@ -40,6 +43,9 @@ int main() {
     // Проверка на отрицательные значения
     if (B_pzh < 0 || v_pzh < 0 || Y < 0) {
         cout << "Ошибка: Значения не могут быть отрицательными." << endl;
+        cout << "\nНажмите Enter для выхода...";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin.get();
         return 1;
     }
 
@@ -51,6 +57,10 @@ int main() {
     cout << "Результат (q_т.пж): " 
          << fixed << setprecision(2) << q_t_pzh 
          << " кг/с" << endl;
+
+    cout << "\nНажмите Enter для выхода...";
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    cin.get();
 
     return 0;
 }
