@@ -1,0 +1,13 @@
+name: Build Windows EXE
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ main.cpp -o program.exe -O2 -static -static-libgcc -static-libstdc++
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Windows-Program
+          path: program.exe
