@@ -1,24 +1,13 @@
-yaml
 name: Build Windows EXE
-
-on:
-  push:
-    branches: [ main, master ]
-
+on: [push]
 jobs:
   build:
     runs-on: windows-latest
-
     steps:
-      - name: Скачивание кода
-        uses: actions/checkout@v4
-
-      - name: Компиляция в статический EXE
-        run: |
-          g++ main.cpp -o program.exe -m32 -O2 -static -static-libgcc -static-libstdc++
-
-      - name: Сохранение готового файла
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: g++ main.cpp -o program.exe -O2 -static -static-libgcc -static-libstdc++
+      - uses: actions/upload-artifact@v4
         with:
           name: Windows-Program
           path: program.exe
